@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renè Ferretti — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a programmer's case file — direct, concrete, a bit dark
+   IDEA: the page behaves like a node graph: each section is a node wired to the next
+   PICTURE: an Event Tree graph drawn in SVG, firing in sequence
+   COLOUR and TYPE: graphite ground, bone ink, one blood-red accent; Syne titles, Inter body
+   LAYOUT: full-width bands, case study as a long read with a fact rail */
+:root{color-scheme:light dark;--bg:light-dark(#f2efe9,#111315);--panel:light-dark(#e6e1d8,#1a1d21);--ink:light-dark(#16181b,#ece7df);--mute:light-dark(#5b5d61,#9a9690);--line:light-dark(#cfc8bc,#2b3036);--red:light-dark(#b8282b,#e0483e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px)}
+nav b{font-family:Syne,sans-serif;font-size:18px}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:14px}
+nav a{text-decoration:none;color:var(--mute);padding:10px 0;display:inline-block}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+</style>
+<nav><div class="wrap">
+  <b>Renè Ferretti</b>
+  <ul>
+    <li><a href="#shipped">Shipped</a></li>
+    <li><a href="#industry">Industry</a></li>
+    <li><a href="#academy">Academy</a></li>
+    <li><a href="#jams">Jams</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(78vh,640px)}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:800}
+.hero .role{font-size:clamp(18px,2vw,22px);margin:18px 0 0;font-weight:500}
+.hero .role span{color:var(--red)}
+.hero p.intro{color:var(--mute);max-width:52ch;margin:18px 0 28px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:4px;background:var(--red);color:#fff;text-decoration:none;font-weight:600}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+.graph{position:relative;aspect-ratio:5/4;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.graph svg{position:absolute;inset:0;width:100%;height:100%}
+.graph text{font:600 13px Inter,sans-serif;fill:var(--ink)}
+.graph .sub{font-weight:400;font-size:11px;fill:var(--mute)}
+.graph .n{fill:var(--bg);stroke:var(--line)}
+.graph .root{stroke:var(--red)}
+.graph .w{fill:none;stroke:var(--line);stroke-width:2}
+.graph .pulse{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:14 400;animation:run 4s linear infinite}
+@keyframes run{from{stroke-dashoffset:414}to{stroke-dashoffset:0}}
+.cap{position:absolute;left:14px;bottom:10px;font-size:12px;color:var(--mute)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>Francesco “Renè” Ferretti</h1>
+    <p class="role">Gameplay Programmer, <span>Tools &amp; Interactive Experiences</span></p>
+    <p class="intro">Lead Programmer at Bob’s Cult Studio. I build gameplay systems in Unity and Unreal, and the tools that let designers ship content without waiting on code. Based in Milan.</p>
+    <a class="btn" href="#necrologium">See Necrologium</a><a class="btn ghost" href="#contact">Get in touch</a>
+  </div>
+  <div class="graph" aria-label="Diagram of an Event Tree graph: On Select triggers Play Animation and Move Camera, which lead to Start Dialogue and Pin Clue to Board">
+    <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid meet">
+      <g>
+        <path class="w" d="M150 200 C190 200,190 110,230 110"/><path class="w" d="M150 200 C190 200,190 290,230 290"/>
+        <path class="w" d="M370 110 C400 110,390 170,400 170"/><path class="w" d="M370 290 C400 290,390 250,400 250"/>
+        <path class="pulse" d="M150 200 C190 200,190 110,230 110 L370 110 C400 110,390 170,400 170"/>
+        <path class="pulse" style="animation-delay:-2s" d="M150 200 C190 200,190 290,230 290 L370 290 C400 290,390 250,400 250"/>
+      </g>
+      <g>
+        <rect class="n root" x="20" y="170" width="130" height="60" rx="6"/><text x="36" y="196">On Select</text><text class="sub" x="36" y="215">Root</text>
+        <rect class="n" x="230" y="80" width="140" height="60" rx="6"/><text x="246" y="106">Play Animation</text><text class="sub" x="246" y="125">id: drawer_left</text>
+        <rect class="n" x="230" y="260" width="140" height="60" rx="6"/><text x="246" y="286">Move Camera</text><text class="sub" x="246" y="305">spline: autopsy</text>
+        <rect class="n" x="400" y="140" width="90" height="60" rx="6"/><text x="412" y="166">Dialogue</text><text class="sub" x="412" y="185">line 042</text>
+        <rect class="n" x="400" y="220" width="90" height="60" rx="6"/><text x="412" y="246">Pin Clue</text><text class="sub" x="412" y="265">board</text>
+      </g>
+    </svg>
+    <span class="cap">Event Tree, Necrologium (illustration)</span>
+  </div>
+</div></header>
+
+<style>
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;border-top:1px solid var(--line);padding-top:20px;margin-bottom:28px}
+.sec-h h2{font-size:clamp(30px,4vw,44px)}
+.sec-h p{color:var(--mute);margin:0;font-size:15px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px)}
+.cover{aspect-ratio:16/7;border-radius:6px;background:radial-gradient(120% 90% at 70% 20%,color-mix(in srgb,var(--red) 35%,transparent),transparent 60%),linear-gradient(160deg,#2a1414,#0d0e10);display:flex;align-items:flex-end;padding:clamp(18px,3vw,32px);margin-bottom:32px;color:#ece7df}
+.cover h3{font-size:clamp(34px,6vw,64px);letter-spacing:.02em}
+.cover .award{font-size:14px;margin-top:8px;opacity:.85}
+.story h4{font-family:Syne,sans-serif;font-size:22px;margin:32px 0 8px}
+.story p{max-width:68ch;margin:0 0 12px}
+.lede{font-size:19px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.stats div{background:var(--panel);border-radius:6px;padding:16px}
+.stats b{display:block;font-family:Syne,sans-serif;font-size:clamp(30px,4vw,42px);color:var(--red);line-height:1}
+.stats span{font-size:14px;color:var(--mute)}
+.media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.media div{aspect-ratio:16/9;border:1px dashed var(--line);border-radius:6px;display:grid;place-items:center;color:var(--mute);font-size:14px;text-align:center;padding:8px}
+.rail{align-self:start;position:sticky;top:84px;border-left:2px solid var(--red);padding-left:20px;font-size:15px}
+.rail dl{margin:0}
+.rail dt{color:var(--mute);font-size:13px;margin-top:14px}
+.rail dd{margin:2px 0 0}
+.rail a{display:inline-block;margin-top:20px;min-height:44px;line-height:44px}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}.rail{position:static;order:-1}}
+@media(max-width:520px){.stats,.media{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="shipped"><div class="wrap">
+  <div class="sec-h"><h2>Shipped Titles</h2><p>Games out in the world.</p></div>
+
+  <article class="case" id="necrologium">
+    <div class="story">
+      <div class="cover"><div><h3>NECROLOGIUM</h3><div class="award">Finalist, Best Italian Debut Game, Italian Video Game Awards 2026</div></div></div>
+
+      <p class="lede">Seven people die in one night inside a mansion. You’re the forensic examiner who has to open them up and find out why.</p>
+
+      <h4>Where it started</h4>
+      <p>Necrologium began as an academy project that never shipped. Part of the original team decided to finish it and went looking for new people. I joined as a programmer and ended up leading the programming side: architecture, splitting work across the three programmers, and being the person art, design and audio came to for anything technical.</p>
+
+      <h4>The problem</h4>
+      <p>An investigation game is made of hundreds of small interactions: open a drawer, pick up a scalpel, trigger a line, unlock a clue. If every one of them had to be hand-coded, every idea from the designers would turn into a programming ticket.</p>
+
+      <h4>The Event Tree</h4>
+      <p>I built a node-based scripting tool inside the Unity editor. Designers connect action nodes in a graph (play an animation, move the camera along a spline, start a dialogue, pin a clue to the board) and attach the graph to any object in the scene. Each node runs asynchronously and fires the next ones when it’s done; nodes find their scene objects by ID, so the same graph can be reused anywhere.</p>
+      <p>The split was clean: we programmers wrote the nodes, the designers built the game with them. Our hands went back into a graph only when something broke.</p>
+
+      <div class="stats">
+        <div><b>82</b><span>node types</span></div>
+        <div><b>~640</b><span>graphs, all built by designers</span></div>
+        <div><b>~6.5k</b><span>nodes in the shipped game</span></div>
+      </div>
+
+      <h4>Gameplay &amp; UI</h4>
+      <p>On top of the tool I wrote the core investigation systems: the dossier, the investigation board, the alchemy table and the 3D inspection mode.</p>
+
+      <div class="media">
+        <div>Trailer</div>
+        <div>Event Tree graph, side by side with the in-game result</div>
+        <div>GIF: building an interaction</div>
+        <div>Code: Node base class</div>
+      </div>
+    </div>
+
+    <aside class="rail">
+      <dl>
+        <dt>Role</dt><dd>Lead Programmer</dd>
+        <dt>Studio</dt><dd>Bob’s Cult Studio</dd>
+        <dt>Publisher</dt><dd>Ovid Works</dd>
+        <dt>Released</dt><dd>30 Sep 2025, PC (Steam)</dd>
+        <dt>Engine</dt><dd>Unity (URP), C#</dd>
+        <dt>Team</dt><dd>12 people, 3 programmers</dd>
+        <dt>Shown at</dt><dd>Milan Games Week 2025</dd>
+      </dl>
+      <a href="https://store.steampowered.com/app/3448870">View on Steam →</a>
+    </aside>
+  </article>
+</div></section>
+
+<style>
+.todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.todo div{background:var(--panel);border-radius:6px;padding:18px}
+.todo b{font-family:Syne,sans-serif;font-size:20px;display:block}
+.todo span{font-size:14px;color:var(--mute)}
+</style>
+<section class="band"><div class="wrap">
+  <div class="sec-h" id="industry"><h2>Industry Work</h2><p>Client and enterprise projects, described within NDA.</p></div>
+  <div class="todo"><div><b>TXT Group</b><span>Coming soon</span></div><div><b>Virtual Safety Lab</b><span>Coming soon</span></div></div>
+  <div class="sec-h" id="academy" style="margin-top:56px"><h2>Academy Projects</h2><p>Digital Bros Game Academy.</p></div>
+  <div class="todo"><div><b>Xenosaurs</b><span>Coming soon</span></div><div><b>WattRace</b><span>Coming soon</span></div></div>
+  <div class="sec-h" id="jams" style="margin-top:56px"><h2>Game Jams</h2><p>Made in a weekend.</p></div>
+  <div class="todo"><div><b>Back On Track</b><span>Global Game Jam 2021</span></div><div><b>Racoomba</b><span>Coming soon</span></div></div>
+  <div class="sec-h" id="tools" style="margin-top:56px"><h2>Tools &amp; Experiments</h2><p>Things I build to understand how things work.</p></div>
+  <div class="todo"><div><b>Behaviour Tree</b><span>Coming soon</span></div></div>
+</div></section>
+
+<style>
+footer{background:var(--panel)}
+footer h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
+footer ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 28px}
+footer a{display:inline-block;min-height:44px;line-height:44px}
+footer small{display:block;color:var(--mute);margin-top:24px}
+</style>
+<footer class="band" id="contact"><div class="wrap">
+  <h2>Let’s talk</h2>
+  <ul>
+    <li><a href="mailto:francescoferretti.work@gmail.com">francescoferretti.work@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/ren%C3%A8-ferretti-programmer">LinkedIn</a></li>
+  </ul>
+  <small>© 2026 Francesco “Renè” Ferretti</small>
+</div></footer>
+
+</body>
+</html>
