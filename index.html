@@ -107,6 +107,7 @@ figure{margin:0}
 .shot figcaption{font-size:13px;color:var(--mute);margin-top:6px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
 .pair .tree img{object-fit:contain;background:#1e1f22}
+.shot.wide video{aspect-ratio:auto;object-fit:contain}
 .trailer video{display:block;width:100%;border-radius:6px;background:#000;margin-top:8px}
 pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.55 ui-monospace,Consolas,monospace;margin:12px 0 0}
 .note{border:1px dashed var(--line);border-radius:6px;padding:12px;color:var(--mute);font-size:14px;margin-top:12px}
@@ -145,10 +146,11 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
       <h4>The Event Tree</h4>
       <p>I built a node-based scripting tool inside the Unity editor. Designers connect action nodes in a graph (play an animation, move the camera along a spline, start a dialogue, pin a clue to the board) and attach the graph to any object in the scene. Each node runs asynchronously and fires the next ones when it’s done; nodes find their scene objects by ID, so the same graph can be reused anywhere.</p>
       <div class="pair">
-        <figure class="shot tree"><img src="Assets/Necrologium/necrologium-behaviour-tree.png" alt="An Event Tree graph open in the Unity editor, with the node inspector on the right" loading="lazy"><figcaption>An interaction as designers see it: an Event Tree graph in the Unity editor.</figcaption></figure>
-        <figure class="shot"><video src="Assets/Necrologium/necrologium-scalpel.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Scalpel interaction during an autopsy"></video><figcaption>The same kind of graph in game: the scalpel follows the mouse and drives the body’s animations.</figcaption></figure>
+        <figure class="shot tree"><img src="Assets/Necrologium/necrologium-scalpel-interactive-tree.png" alt="The Event Tree graph behind the scalpel interaction: about twenty nodes in two rows, with parallel branches" loading="lazy"><figcaption>The scalpel interaction as designers built it: one Event Tree graph.</figcaption></figure>
+        <figure class="shot"><video src="Assets/Necrologium/necrologium-scalpel.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Scalpel interaction during an autopsy"></video><figcaption>The same graph running in game: the scalpel follows the mouse and drives the body’s animations.</figcaption></figure>
       </div>
       <p>The split was clean: we programmers wrote the nodes, the designers built the game with them. Our hands went back into a graph only when something broke.</p>
+      <figure class="shot wide"><video src="Assets/Necrologium/necrologium-tree-creation-web.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Building an interaction in the Event Tree editor, then turning the room lights off in Play mode"></video><figcaption>Building an interaction from scratch: pick the nodes, wire them, point them at an object by ID, press Play. Here, a click turns the lights off.</figcaption></figure>
 
       <div class="stats">
         <div><b>82</b><span>node types</span></div>
@@ -183,8 +185,10 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
       <p>On top of the tool I wrote the core investigation systems: the dossier, the investigation board, the alchemy table and the 3D inspection mode.</p>
 
       <div class="pair">
-        <figure class="shot"><img src="Assets/Necrologium/necrologium-lab.webp" alt="The alchemy table, with flasks, scales and drawers" loading="lazy"><figcaption>The alchemy table.</figcaption></figure>
-        <figure class="shot"><img src="Assets/Necrologium/necrologium-knife.webp" alt="3D inspection of a folding knife, with rotate and zoom controls" loading="lazy"><figcaption>3D inspection.</figcaption></figure>
+        <figure class="shot"><img src="Assets/Necrologium/necrologium-books-UI.png" alt="The dossier open on a victim's page, with annotated wounds and clues" loading="lazy"><figcaption>The dossier: every clue found ends up here.</figcaption></figure>
+        <figure class="shot"><video src="Assets/Necrologium/necrologium-board-flow-web.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Solving a case on the investigation board"></video><figcaption>The investigation board: link victim, murderer and evidence to close a case.</figcaption></figure>
+        <figure class="shot"><video src="Assets/Necrologium/necrologium-lab-flow-web.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Mixing a reagent at the alchemy table"></video><figcaption>The alchemy table: mix ingredients into reagents to test the evidence.</figcaption></figure>
+        <figure class="shot"><img src="Assets/Necrologium/necrologium-knife.webp" alt="3D inspection of a folding knife, with rotate and zoom controls" loading="lazy"><figcaption>3D inspection: rotate, zoom, interact.</figcaption></figure>
       </div>
 
       <h4>Trailer</h4>
