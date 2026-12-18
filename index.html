@@ -142,13 +142,17 @@ footer small{display:block;color:var(--mute);margin-top:24px}
 </div></footer>
 
 <style>
-.case{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.case{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:clamp(8px,3vh,40px) clamp(8px,3vw,40px);background:rgb(8 9 10 / .72);backdrop-filter:blur(3px);animation:fade .2s ease-out}
 .case[hidden]{display:none}
-.case-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.case-bar button{background:none;border:0;min-height:44px;padding:0;cursor:pointer;font-weight:500}
-.case-bar button:hover{color:var(--red)}
-.case-bar span{font-size:13px;color:var(--mute)}
-.case article{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.case-panel{position:relative;width:min(1180px,100%);height:min(88vh,100%);background:var(--bg);border-radius:10px;box-shadow:0 30px 80px rgb(0 0 0 / .45);overflow-y:auto;overscroll-behavior:contain;animation:pop .25s ease-out}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.case-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px clamp(16px,3vw,40px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.case-bar span{font-weight:600}
+.case-x{background:none;border:0;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:24px;line-height:1;display:grid;place-items:center;margin-right:-10px}
+.case-x:hover{background:var(--panel);color:var(--red)}
+.case article{padding:clamp(20px,3vw,40px) clamp(16px,3vw,40px)}
+@media(max-width:600px){.case{padding:0}.case-panel{height:100%;border-radius:0}}
 .case article[hidden]{display:none}
 .case-h{margin-bottom:28px}
 .case-h h2{font-size:clamp(36px,5.5vw,64px);font-weight:700}
@@ -183,7 +187,7 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
 .graph .pulse{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:14 400;animation:run 4s linear infinite}
 @keyframes run{from{stroke-dashoffset:414}to{stroke-dashoffset:0}}
 .cap{font-size:13px;color:var(--mute)}
-.rail{align-self:start;position:sticky;top:84px;border-left:2px solid var(--red);padding-left:20px;font-size:15px}
+.rail{align-self:start;position:sticky;top:76px;border-left:2px solid var(--red);padding-left:20px;font-size:15px}
 .rail dl{margin:0}
 .rail dt{color:var(--mute);font-size:13px;margin-top:14px}
 .rail dd{margin:2px 0 0}
@@ -194,7 +198,8 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
 @media(max-width:520px){.stats,.pair{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden>
-  <div class="case-bar"><button type="button" data-close>← Back to projects</button><span id="case-title">Case study</span></div>
+  <div class="case-panel" id="case-panel">
+  <div class="case-bar"><span id="case-title">Case study</span><button type="button" class="case-x" data-close aria-label="Close">×</button></div>
 
   <article data-case="necrologium" data-title="Necrologium" hidden>
     <div class="case-h"><h2>Necrologium</h2><p>Lead Programmer · Unity / C# · 12-person team · PC (Steam), 2025</p></div>
@@ -293,6 +298,7 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
     </div>
     <div class="case-end"><button type="button" data-close>← Back to projects</button></div>
   </article>
+  </div>
 </div>
 
 <script>
@@ -313,9 +319,9 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
       overlay.hidden = false;
       document.body.style.overflow = 'hidden';
       outside.forEach(el => el && (el.inert = true));
-      overlay.scrollTop = 0;
+      document.getElementById('case-panel').scrollTop = 0;
       art.querySelectorAll('video[data-autoplay]').forEach(v => { v.preload = 'auto'; v.play().catch(() => {}); });
-      overlay.querySelector('.case-bar [data-close]').focus({ preventScroll: true });
+      overlay.querySelector('.case-x').focus({ preventScroll: true });
     } else if (!overlay.hidden) {
       overlay.querySelectorAll('video').forEach(v => v.pause());
       overlay.hidden = true;
@@ -331,7 +337,7 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
   }
 
   document.querySelectorAll('a.card[href^="#"]').forEach(a => a.addEventListener('click', () => { openedFromPage = true; lastCard = a; }));
-  overlay.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
+  overlay.addEventListener('click', e => { if (e.target === overlay || e.target.closest('[data-close]')) close(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !overlay.hidden) close(); });
   window.addEventListener('hashchange', sync);
   sync();
