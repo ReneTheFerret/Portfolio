@@ -99,9 +99,17 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .sec-h h2{font-size:clamp(30px,4vw,44px)}
 .sec-h p{color:var(--mute);margin:0;font-size:15px}
 .case{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px)}
-.cover{aspect-ratio:16/7;border-radius:6px;background:radial-gradient(120% 90% at 70% 20%,color-mix(in srgb,var(--red) 35%,transparent),transparent 60%),linear-gradient(160deg,#2a1414,#0d0e10);display:flex;align-items:flex-end;padding:clamp(18px,3vw,32px);margin-bottom:32px;color:#ece7df}
-.cover h3{font-size:clamp(34px,6vw,64px);letter-spacing:.02em}
-.cover .award{font-size:14px;margin-top:8px;opacity:.85}
+.cover{margin:0 0 32px}
+.cover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#0d0e10}
+.cover figcaption{font-size:14px;margin-top:10px;padding-left:12px;border-left:2px solid var(--red)}
+figure{margin:0}
+.shot img,.shot video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#0d0e10}
+.shot figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.pair .tree img{object-fit:contain;background:#1e1f22}
+.trailer video{display:block;width:100%;border-radius:6px;background:#000;margin-top:8px}
+pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.55 ui-monospace,Consolas,monospace;margin:12px 0 0}
+.note{border:1px dashed var(--line);border-radius:6px;padding:12px;color:var(--mute);font-size:14px;margin-top:12px}
 .story h4{font-family:Syne,sans-serif;font-size:22px;margin:32px 0 8px}
 .story p{max-width:68ch;margin:0 0 12px}
 .lede{font-size:19px}
@@ -117,14 +125,14 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .rail dd{margin:2px 0 0}
 .rail a{display:inline-block;margin-top:20px;min-height:44px;line-height:44px}
 @media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}.rail{position:static;order:-1}}
-@media(max-width:520px){.stats,.media{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.stats,.pair{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="shipped"><div class="wrap">
   <div class="sec-h"><h2>Shipped Titles</h2><p>Games out in the world.</p></div>
 
   <article class="case" id="necrologium">
     <div class="story">
-      <div class="cover"><div><h3>NECROLOGIUM</h3><div class="award">Finalist, Best Italian Debut Game, Italian Video Game Awards 2026</div></div></div>
+      <figure class="cover"><img src="Assets/Necrologium/necrologium.webp" alt="Necrologium key art" width="1920" height="1080"><figcaption>Finalist, Best Italian Debut Game, Italian Video Game Awards 2026</figcaption></figure>
 
       <p class="lede">Seven people die in one night inside a mansion. You’re the forensic examiner who has to open them up and find out why.</p>
 
@@ -136,6 +144,10 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 
       <h4>The Event Tree</h4>
       <p>I built a node-based scripting tool inside the Unity editor. Designers connect action nodes in a graph (play an animation, move the camera along a spline, start a dialogue, pin a clue to the board) and attach the graph to any object in the scene. Each node runs asynchronously and fires the next ones when it’s done; nodes find their scene objects by ID, so the same graph can be reused anywhere.</p>
+      <div class="pair">
+        <figure class="shot tree"><img src="Assets/Necrologium/necrologium-behaviour-tree.png" alt="An Event Tree graph open in the Unity editor, with the node inspector on the right" loading="lazy"><figcaption>An interaction as designers see it: an Event Tree graph in the Unity editor.</figcaption></figure>
+        <figure class="shot"><video src="Assets/Necrologium/necrologium-scalpel.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Scalpel interaction during an autopsy"></video><figcaption>The same kind of graph in game: the scalpel follows the mouse and drives the body’s animations.</figcaption></figure>
+      </div>
       <p>The split was clean: we programmers wrote the nodes, the designers built the game with them. Our hands went back into a graph only when something broke.</p>
 
       <div class="stats">
@@ -144,15 +156,39 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
         <div><b>~6.5k</b><span>nodes in the shipped game</span></div>
       </div>
 
+      <p>A node is a small async class. When it finishes, it starts its children; every tree carries a cancellation token, so a chain dies cleanly with its object.</p>
+<pre><code>public class WaitNode : Node
+{
+    [SerializeField] float delay;
+
+    protected override async Task OnStart()
+    {
+        if (isStarted) return;
+        try
+        {
+            await base.OnStart();
+            if (CheckCancellation())
+                cancellation.ThrowIfCancellationRequested();
+
+            await Task.Delay((int)(delay * 1000));
+            CheckCancellation();
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception e) { Debug.LogException(e); }
+        finally { StopNode(); } // StopNode() starts the children
+    }
+}</code></pre>
+
       <h4>Gameplay &amp; UI</h4>
       <p>On top of the tool I wrote the core investigation systems: the dossier, the investigation board, the alchemy table and the 3D inspection mode.</p>
 
-      <div class="media">
-        <div>Trailer</div>
-        <div>Event Tree graph, side by side with the in-game result</div>
-        <div>GIF: building an interaction</div>
-        <div>Code: Node base class</div>
+      <div class="pair">
+        <figure class="shot"><img src="Assets/Necrologium/necrologium-lab.webp" alt="The alchemy table, with flasks, scales and drawers" loading="lazy"><figcaption>The alchemy table.</figcaption></figure>
+        <figure class="shot"><img src="Assets/Necrologium/necrologium-knife.webp" alt="3D inspection of a folding knife, with rotate and zoom controls" loading="lazy"><figcaption>3D inspection.</figcaption></figure>
       </div>
+
+      <h4>Trailer</h4>
+      <div class="trailer"><video src="Assets/Necrologium/necrologium-trailer-web.mp4" controls preload="metadata" poster="Assets/Necrologium/necrologium-room.webp"></video></div>
     </div>
 
     <aside class="rail">
