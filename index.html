@@ -90,13 +90,16 @@ a.card:hover{border-color:var(--red);transform:translateY(-3px)}
 .card.soon .go{color:var(--mute)}
 </style>
 <section class="band"><div class="wrap">
-  <div class="sec-h" id="shipped"><h2>Shipped Titles</h2><p>Games out in the world.</p></div>
+  <div class="sec-h" id="shipped"><h2>Shipped Titles</h2><p>Games out in the world, or about to be.</p></div>
   <div class="grid">
     <a class="card" href="#necrologium">
       <img src="Assets/Necrologium/necrologium.webp" alt="" loading="lazy">
       <div class="body"><span class="meta">2025 · PC (Steam) · Unity</span><h3>Necrologium</h3><span class="role">Lead Programmer · gameplay, UI, designer tools</span><span class="go">View case study →</span></div>
     </a>
-    <div class="card soon"><div class="ph">Coming soon</div><div class="body"><h3>Compulse</h3><span class="go">Case study coming soon</span></div></div>
+    <a class="card" href="#compulse">
+      <img src="Assets/Compulse/compulse-keyart.webp" alt="" loading="lazy">
+      <div class="body"><span class="meta">Coming Q1 2027 · PC (Steam) · Unreal</span><h3>Compulse</h3><span class="role">Gameplay Programmer · gamepad support</span><span class="go">View case study →</span></div>
+    </a>
     <div class="card soon"><div class="ph">In development</div><div class="body"><h3>PACCO</h3><span class="role">Lead Programmer · Bob’s Cult Studio</span><span class="go">More soon</span></div></div>
   </div>
 
@@ -187,6 +190,7 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
 .graph .pulse{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:14 400;animation:run 4s linear infinite}
 @keyframes run{from{stroke-dashoffset:414}to{stroke-dashoffset:0}}
 .cap{font-size:13px;color:var(--mute)}
+.story code{font:14px ui-monospace,Consolas,monospace;background:var(--panel);padding:1px 5px;border-radius:3px}
 .rail{align-self:start;position:sticky;top:76px;border-left:2px solid var(--red);padding-left:20px;font-size:15px}
 .rail dl{margin:0}
 .rail dt{color:var(--mute);font-size:13px;margin-top:14px}
@@ -294,6 +298,80 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
         <dt>Shown at</dt><dd>Milan Games Week 2025<br>Venice Esports 2026</dd>
       </dl>
       <a href="https://store.steampowered.com/app/3448870">View on Steam →</a>
+    </aside>
+    </div>
+    <div class="case-end"><button type="button" data-close>← Back to projects</button></div>
+  </article>
+
+  <article data-case="compulse" data-title="Compulse" hidden>
+    <div class="case-h"><h2>Compulse</h2><p>Gameplay Programmer (Gamepad Support) · Unreal Engine 5 / C++ · External, with Bob’s Cult Studio · PC (Steam), coming Q1 2027</p></div>
+    <div class="study">
+    <div class="story">
+      <figure class="cover"><img src="Assets/Compulse/compulse-keyart.webp" alt="Compulse key art: a bio-organic creature firing a beam, next to the game logo" width="1920" height="1080"><figcaption>Coming to Steam, Q1 2027</figcaption></figure>
+
+      <p class="lede">Both squads plan in secret, then act at the same moment. Compulse is a tactical roguelite built for mouse and keyboard; my job was to make every screen of it work on a controller.</p>
+
+      <h4>Where it started</h4>
+      <p>FutuRats needed gamepad support and brought in two external programmers through Bob’s Cult Studio: Luca Garbelli and me. When we joined, nothing in the game could be navigated with a pad. We had a list of screens (every screen in the game at that point) and the controller mapping the team wanted. It was also my first hands-on work with C++ in Unreal.</p>
+
+      <h4>The problem</h4>
+      <p>The UI was built in code and assumed a mouse everywhere: tooltips on hover, abilities aimed with the cursor, hover animations on every button. On top of that, the client hadn’t decided yet whether players would be able to remap their keys.</p>
+      <figure class="shot wide"><img src="Assets/Compulse/compulse-champ-selection.jpg" alt="Character selection screen: three Compulsors with stats, abilities and passives, above a grid of the roster" loading="lazy"><figcaption>Character selection: stats, abilities and passives, each with its own tooltip. Built for a mouse, now fully playable on a pad.</figcaption></figure>
+
+      <h4>Glyphs that follow the mapping</h4>
+      <p>Button icons aren’t images placed by hand. A designer writes a tag like <code>&lt;glyph id="Confirm"/&gt;</code> in any text, and the game looks up which key is currently mapped to that action and picks the icon set for the platform. Change the mapping and every glyph updates; move a label and its glyph comes with it. The platform-to-icon-set table lives in the project settings, so supporting a new platform is a settings change, not a code change.</p>
+
+      <div class="graph" role="img" aria-label="Diagram of the glyph chain: a text tag points to an input action, the action resolves to the mapped key, and the key becomes the icon for Xbox, PlayStation or Switch">
+        <svg viewBox="0 0 500 300" preserveAspectRatio="xMidYMid meet">
+          <path class="w" d="M126 150 L146 150"/><path class="w" d="M252 150 L272 150"/>
+          <path class="w" d="M384 150 C396 150,392 70,404 70"/><path class="w" d="M384 150 L404 150"/><path class="w" d="M384 150 C396 150,392 230,404 230"/>
+          <path class="pulse" d="M126 150 L384 150 C396 150,392 70,404 70"/>
+          <path class="pulse" style="animation-delay:-1.33s" d="M126 150 L404 150"/>
+          <path class="pulse" style="animation-delay:-2.66s" d="M126 150 L384 150 C396 150,392 230,404 230"/>
+          <rect class="n root" x="8" y="120" width="118" height="60" rx="6"/><text x="20" y="146">Text tag</text><text class="sub" x="20" y="165">glyph id="Confirm"</text>
+          <rect class="n" x="146" y="120" width="106" height="60" rx="6"/><text x="158" y="146">Input Action</text><text class="sub" x="158" y="165">Confirm</text>
+          <rect class="n" x="272" y="120" width="112" height="60" rx="6"/><text x="284" y="146">Mapped key</text><text class="sub" x="284" y="165">bottom face button</text>
+          <rect class="n" x="404" y="45" width="90" height="50" rx="6"/><text x="414" y="66">Xbox</text><text class="sub" x="414" y="83">A</text>
+          <rect class="n" x="404" y="125" width="90" height="50" rx="6"/><text x="414" y="146">PlayStation</text><text class="sub" x="414" y="163">Cross</text>
+          <rect class="n" x="404" y="205" width="90" height="50" rx="6"/><text x="414" y="226">Switch</text><text class="sub" x="414" y="243">B</text>
+        </svg>
+      </div>
+      <p class="cap">One tag in the text, the right icon on every platform. If the mapping changes, the chain resolves to the new key.</p>
+
+      <h4>Tooltips without a mouse</h4>
+      <p>Slate’s focus system wasn’t reliable enough for us, and the hover and selection animations had to look exactly like they do with a mouse. So the gamepad moves a hidden cursor onto whatever is selected: the game sees a normal hover, and the original tooltips and animations run untouched.</p>
+
+      <h4>Battles on a controller</h4>
+      <p>The hardest part. A Compulsor’s abilities had to be browsable with the pad, aimed on the terrain with the stick, and keep their hover state right while the camera moves around the arena. Around that, focus has to hand over cleanly between unit panels, the turn sequencer, the battle log and the HUD.</p>
+      <div class="pair">
+        <figure class="shot"><img src="Assets/Compulse/compulse-battle1.jpg" alt="A battle seen from above, with unit panels and abilities on screen" loading="lazy"><figcaption>Planning a turn: unit panels, abilities and battle log, all reachable with the pad.</figcaption></figure>
+        <figure class="shot"><img src="Assets/Compulse/compulse-battle2.jpg" alt="Squads clashing in an arena, with the battle HUD" loading="lazy"><figcaption>Both squads act at once once the turn is confirmed.</figcaption></figure>
+        <figure class="shot"><img src="Assets/Compulse/compulse-nodes.jpg" alt="The branching node map of a run" loading="lazy"><figcaption>The run map: nodes picked with the stick.</figcaption></figure>
+        <figure class="shot"><img src="Assets/Compulse/compulse-battle3.jpg" alt="An event panel with choices during a run" loading="lazy"><figcaption>Events and rewards: every choice reachable with the pad.</figcaption></figure>
+      </div>
+
+      <h4>Results</h4>
+      <p>Full gamepad support on every main screen, from the main menu to the end of a run. We handed it over with a technical document and step-by-step guides, so the FutuRats team can add glyphs and navigable menus without us.</p>
+      <div class="stats">
+        <div><b>~5</b><span>weeks, start to handover</span></div>
+        <div><b>2</b><span>external programmers</span></div>
+        <div><b>Every</b><span>main screen playable on a pad</span></div>
+      </div>
+
+      <h4>Trailer</h4>
+      <div class="trailer"><video src="Assets/Compulse/compulse-trailer-web.mp4" controls preload="none" poster="Assets/Compulse/compulse-poster.webp"></video></div>
+    </div>
+
+    <aside class="rail">
+      <dl>
+        <dt>Role</dt><dd>Gameplay Programmer (Gamepad Support)</dd>
+        <dt>Collaboration</dt><dd>External, with Bob’s Cult Studio</dd>
+        <dt>Developer &amp; publisher</dt><dd>FutuRats</dd>
+        <dt>Release</dt><dd>Coming Q1 2027, PC (Steam)</dd>
+        <dt>Engine</dt><dd>Unreal Engine 5, C++</dd>
+        <dt>Gamepad team</dt><dd>2 programmers</dd>
+      </dl>
+      <a href="https://store.steampowered.com/app/4685100/Compulse/">View on Steam →</a>
     </aside>
     </div>
     <div class="case-end"><button type="button" data-close>← Back to projects</button></div>
