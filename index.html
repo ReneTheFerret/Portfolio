@@ -117,7 +117,10 @@ a.card:hover{border-color:var(--red);transform:translateY(-3px)}
 
   <div class="sec-h" id="jams"><h2>Game Jams</h2><p>Made in a weekend.</p></div>
   <div class="grid">
-    <div class="card soon"><div class="ph">Coming soon</div><div class="body"><h3>Back On Track</h3><span class="meta">Global Game Jam 2021</span><span class="go">Case study coming soon</span></div></div>
+    <a class="card" href="#back-on-track">
+      <img src="Assets/BackOnTrack/back-on-track-keyart.webp" alt="" loading="lazy">
+      <div class="body"><span class="meta">Global Game Jam 2021 · PC (itch.io) · Unity</span><h3>Back On Track</h3><span class="role">Game Programmer · cutscenes, room goals, enemies</span><span class="go">View case study →</span></div>
+    </a>
     <div class="card soon"><div class="ph">Coming soon</div><div class="body"><h3>Racoomba</h3><span class="go">Case study coming soon</span></div></div>
   </div>
 
@@ -371,6 +374,63 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
         <dt>Gamepad team</dt><dd>2 programmers</dd>
       </dl>
       <a href="https://store.steampowered.com/app/4685100/Compulse/">View on Steam →</a>
+    </aside>
+    </div>
+    <div class="case-end"><button type="button" data-close>← Back to projects</button></div>
+  </article>
+
+  <article data-case="back-on-track" data-title="Back On Track" hidden>
+    <div class="case-h"><h2>Back On Track</h2><p>Game Programmer · Unity / C# · Global Game Jam 2021 · PC (itch.io), free</p></div>
+    <div class="study">
+    <div class="story">
+      <figure class="cover"><img src="Assets/BackOnTrack/back-on-track-keyart.webp" alt="Back On Track title screen: the main character lying in bed with a laptop and a phone, drawn in greyscale" width="1920" height="1080"><figcaption>Made for Global Game Jam 2021, theme “Lost and Found”</figcaption></figure>
+
+      <p class="lede">Some days, getting out of bed is the whole level. Back On Track is a small puzzle platformer about finding the will to have a shower, cook a meal and leave the house again.</p>
+
+      <h4>The jam</h4>
+      <p>We were ten people working fully online, many of us former Digital Bros Game Academy students. It was January 2021, and the team read “Lost and Found” through what everyone was living: after Covid, finding the drive to go back to normal life. I wasn’t available at the very start, so the concept and design are my teammates’ work. I came in as one of three programmers.</p>
+
+      <h4>How it plays</h4>
+      <p>Willpower is the resource. Every jump costs some, every enemy you touch takes some more, and the character loses colour as it runs out. At zero, the room starts over. Collect what you need, reach the shower or the stove, and the next door opens.</p>
+      <div class="pair">
+        <figure class="shot"><img src="Assets/BackOnTrack/back-on-track-will-full.webp" alt="The character in a bright purple hoodie on a kitchen shelf, with an almost full willpower bar and an enemy nearby" loading="lazy"><figcaption>Plenty of willpower left: full colour.</figcaption></figure>
+        <figure class="shot"><img src="Assets/BackOnTrack/back-on-track-will-low.webp" alt="The same character with faded colours, jumping between shelves with a low willpower bar" loading="lazy"><figcaption>A few jumps later, the colour is going.</figcaption></figure>
+      </div>
+
+      <h4>What I built</h4>
+      <p>The three of us agreed on who would do what, then worked independently. I took what holds the rooms together: the goal that checks your items and unlocks the door, the patrolling enemies, the main menu, the pause screen and the fades.</p>
+      <p>Most of my weekend went into the cutscenes. I put together all four of them, from sprites to audio to timing, and went back in every time a new drawing or sound was ready.</p>
+      <div class="pair">
+        <figure class="shot"><img src="Assets/BackOnTrack/back-on-track-cutscene-bed.webp" alt="Opening cutscene: the character in bed, surrounded by snacks and energy drinks" loading="lazy"><figcaption>Opening: stuck in bed.</figcaption></figure>
+        <figure class="shot"><img src="Assets/BackOnTrack/back-on-track-cutscene-shower.webp" alt="Shower cutscene: the character smiling among foam and bubbles" loading="lazy"><figcaption>First win: a shower.</figcaption></figure>
+        <figure class="shot"><img src="Assets/BackOnTrack/back-on-track-cutscene-kitchen.webp" alt="Kitchen cutscene: the character eating a plate of spaghetti" loading="lazy"><figcaption>Second win: a proper meal.</figcaption></figure>
+        <figure class="shot"><img src="Assets/BackOnTrack/back-on-track-cutscene-outside.webp" alt="Ending: the character outside, smiling at a phone, with the message “i’ll be there! :)”" loading="lazy"><figcaption>Ending: out of the door.</figcaption></figure>
+      </div>
+      <p class="cap">Illustrations by Sofia Carlotta Smiderle.</p>
+
+      <h4>How it went</h4>
+      <p>The game was simple enough to finish without cutting anything. People liked it, and I was the one who presented the gameplay, online on Discord. I still join jams for the same reason: they’re a good way to spend a weekend making something with friends.</p>
+      <div class="stats">
+        <div><b>~46</b><span>hours, first commit to last</span></div>
+        <div><b>10</b><span>people, fully remote</span></div>
+        <div><b>4</b><span>cutscenes assembled</span></div>
+      </div>
+
+      <h4>Trailer</h4>
+      <p>I edited the trailer too.</p>
+      <div class="trailer"><video src="Assets/BackOnTrack/back-on-track-trailer-web.mp4" controls playsinline preload="none" poster="Assets/BackOnTrack/back-on-track-keyart.webp"></video></div>
+    </div>
+
+    <aside class="rail">
+      <dl>
+        <dt>Role</dt><dd>Game Programmer, trailer editing</dd>
+        <dt>Event</dt><dd>Global Game Jam 2021 (online)</dd>
+        <dt>Theme</dt><dd>Lost and Found</dd>
+        <dt>Released</dt><dd>January 2021, PC</dd>
+        <dt>Engine</dt><dd>Unity 2019.4, C#</dd>
+        <dt>Team</dt><dd>10 people, 3 programmers</dd>
+      </dl>
+      <a href="https://nekrofelia.itch.io/back-on-track">Play on itch.io →</a>
     </aside>
     </div>
     <div class="case-end"><button type="button" data-close>← Back to projects</button></div>
