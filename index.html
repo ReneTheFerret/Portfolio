@@ -112,7 +112,10 @@ a.card:hover{border-color:var(--red);transform:translateY(-3px)}
   <div class="sec-h" id="academy"><h2>Academy Projects</h2><p>Digital Bros Game Academy.</p></div>
   <div class="grid">
     <div class="card soon"><div class="ph">Coming soon</div><div class="body"><h3>Xenosaurs</h3><span class="go">Case study coming soon</span></div></div>
-    <div class="card soon"><div class="ph">Coming soon</div><div class="body"><h3>WattRace</h3><span class="go">Case study coming soon</span></div></div>
+    <a class="card" href="#wattrace">
+      <img src="Assets/WattRace/wattrace-keyart.webp" alt="" loading="lazy">
+      <div class="body"><span class="meta">2020 · PC (itch.io) · Unity</span><h3>WattRace</h3><span class="role">UI / VFX Programmer · shaders, effects, HUD</span><span class="go">View case study →</span></div>
+    </a>
   </div>
 
   <div class="sec-h" id="jams"><h2>Game Jams</h2><p>Made in a weekend.</p></div>
@@ -374,6 +377,69 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
         <dt>Gamepad team</dt><dd>2 programmers</dd>
       </dl>
       <a href="https://store.steampowered.com/app/4685100/Compulse/">View on Steam →</a>
+    </aside>
+    </div>
+    <div class="case-end"><button type="button" data-close>← Back to projects</button></div>
+  </article>
+
+  <article data-case="wattrace" data-title="WattRace" hidden>
+    <div class="case-h"><h2>WattRace</h2><p>UI / VFX Programmer · Unity / C# · Digital Bros Game Academy, 2020 · PC (itch.io), free</p></div>
+    <div class="study">
+    <div class="story">
+      <figure class="cover"><img src="Assets/WattRace/wattrace-keyart.webp" alt="WattRace key art: two armoured hover vehicles racing across a desert planet, one trailing purple lightning" width="1920" height="1080"><figcaption>Best Game Project, internal award of the Digital Bros Game Academy</figcaption></figure>
+
+      <p class="lede">In WattRace, crashing into people is how you refuel. It’s a sci-fi racer seen from above: hit your rivals to store energy, burn it to boost, and drive over the right spot while boosting to set off a trap.</p>
+
+      <h4>The project</h4>
+      <p>WattRace was our final project at the academy. RaceWard Studio played the client: they set the brief, and sixteen of us built a game to answer it. We started in late February 2020, so most of it was made from home. I was one of four programmers, and I took the interface and the visual effects.</p>
+
+      <h4>Effects with two clients</h4>
+      <p>The hardest part wasn’t technical. Every effect had to look right to the artists and read right to the designers, who needed players to understand from a high camera what was about to hit them. The black hole, for one, took a few versions before design signed it off.</p>
+      <p>I made sixteen shaders in Shader Graph. In the races you see them in the grappling hook’s beam, the glowing track borders, the water and the black hole trap. Around those I built the particles: lightning, collisions, trap signs, and engine flames that grow with speed and change when you boost.</p>
+      <div class="pair">
+        <figure class="shot"><img src="Assets/WattRace/wattrace-hook.webp" alt="Race view from above: a car fires its red grappling hook beam at the car ahead" loading="lazy"><figcaption>The grappling hook: every car has its own beam colour.</figcaption></figure>
+        <figure class="shot"><img src="Assets/WattRace/wattrace-traps.webp" alt="Four track traps side by side, including a purple black hole and streaks of coloured energy" loading="lazy"><figcaption>Some of the traps, black hole included.</figcaption></figure>
+      </div>
+      <div class="pair">
+        <figure class="shot"><video src="Assets/WattRace/wattrace-race-web.mp4" data-autoplay muted loop playsinline controls preload="none" aria-label="Quick cuts of races: traps going off, engine flames, a car pulled by the grappling hook"></video><figcaption>In the races: trap signs, engine flames and the grappling hook.</figcaption></figure>
+        <figure class="shot"><video src="Assets/WattRace/wattrace-intro-web.mp4" data-autoplay muted loop playsinline controls preload="none" aria-label="End of the game’s intro: cars speed past the glowing track border, then the WattRace logo appears"></video><figcaption>From the game’s intro: the energy barrier along the track is one of my shaders.</figcaption></figure>
+      </div>
+
+      <h4>Il Bazar di Renè</h4>
+      <p>I tested everything in a scratch scene: a plane, and every shader and effect I was trying out. Many never made it onto a track. Dario Fantini, our lead programmer, thought that was a shame, so he hid the scene in the game behind a cheat code. Type <code>ilbazardirene</code> in the main menu and you can walk through my experiments, room by room.</p>
+      <p>My favourite, the tornado, did get into the races: it’s what spins up when a black hole trap switches on.</p>
+      <figure class="shot wide"><video src="Assets/WattRace/wattrace-bazar-web.mp4" data-autoplay muted loop playsinline preload="none" aria-label="A purple projectile and a green spinning tornado effect on a dark platform"></video><figcaption>The bazaar’s VFX room: a projectile and, on the right, the tornado.</figcaption></figure>
+
+      <h4>The interface</h4>
+      <p>We first tried Unity’s UI Builder, which in early 2020 was still too raw for what we needed. After about two weeks I moved the UI to Canvas and carried on from there. I wrote most of the race HUD (speedometer, boost charge, hook cooldown, position and laps), the final ranking, the tutorial and the pause screen, plus a good share of the main menu and the garage.</p>
+      <div class="pair">
+        <figure class="shot"><img src="Assets/WattRace/wattrace-speedometer.webp" alt="Speedometer at 200 km/h, ringed by yellow boost segments, with the grappling hook icon beside it" loading="lazy"><figcaption>Speed, boost charge and hook cooldown in one dial.</figcaption></figure>
+        <figure class="shot"><img src="Assets/WattRace/wattrace-magnetic.webp" alt="Race view with position, lap counter, minimap and speedometer, while a magnetic trap throws blue and green streaks across the track" loading="lazy"><figcaption>The full HUD during a race, with a trap going off.</figcaption></figure>
+      </div>
+
+      <h4>How it went</h4>
+      <p>WattRace won Best Game Project, a small award given inside the academy.</p>
+      <div class="stats">
+        <div><b>16</b><span>shaders made in Shader Graph</span></div>
+        <div><b>16</b><span>people, 4 programmers</span></div>
+        <div><b>~5</b><span>months, mostly remote</span></div>
+      </div>
+      
+      <h4>Trailer</h4>
+      <div class="trailer"><video src="Assets/WattRace/wattrace-trailer-web.mp4" controls playsinline preload="none" poster="Assets/WattRace/wattrace-keyart.webp"></video></div>
+    </div>
+
+    <aside class="rail">
+      <dl>
+        <dt>Role</dt><dd>UI / VFX Programmer</dd>
+        <dt>Made at</dt><dd>Digital Bros Game Academy, final project</dd>
+        <dt>Client</dt><dd>RaceWard Studio</dd>
+        <dt>Completed</dt><dd>July 2020, PC</dd>
+        <dt>Engine</dt><dd>Unity 2019.3 (URP), C#</dd>
+        <dt>Team</dt><dd>16 people, 4 programmers</dd>
+        <dt>Award</dt><dd>Best Game Project (academy)</dd>
+      </dl>
+      <a href="https://digital-bros-game-academy.itch.io/wattrace">Play on itch.io →</a>
     </aside>
     </div>
     <div class="case-end"><button type="button" data-close>← Back to projects</button></div>
