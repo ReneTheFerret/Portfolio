@@ -111,7 +111,10 @@ a.card:hover{border-color:var(--red);transform:translateY(-3px)}
 
   <div class="sec-h" id="academy"><h2>Academy Projects</h2><p>Digital Bros Game Academy.</p></div>
   <div class="grid">
-    <div class="card soon"><div class="ph">Coming soon</div><div class="body"><h3>Xenosaurs</h3><span class="go">Case study coming soon</span></div></div>
+    <a class="card" href="#xenosaurs">
+      <img src="Assets/Xenosaurs/xenosaurs-keyart.webp" alt="" loading="lazy">
+      <div class="body"><span class="meta">2020 · Android · Unity</span><h3>Xenosaurs</h3><span class="role">UI &amp; Integration Programmer · menus, screens, performance</span><span class="go">View case study →</span></div>
+    </a>
     <a class="card" href="#wattrace">
       <img src="Assets/WattRace/wattrace-keyart.webp" alt="" loading="lazy">
       <div class="body"><span class="meta">2020 · PC (itch.io) · Unity</span><h3>WattRace</h3><span class="role">UI / VFX Programmer · shaders, effects, HUD</span><span class="go">View case study →</span></div>
@@ -380,6 +383,57 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
         <dt>Gamepad team</dt><dd>2 programmers</dd>
       </dl>
       <a href="https://store.steampowered.com/app/4685100/Compulse/">View on Steam →</a>
+    </aside>
+    </div>
+    <div class="case-end"><button type="button" data-close>← Back to projects</button></div>
+  </article>
+
+  <article data-case="xenosaurs" data-title="Xenosaurs" hidden>
+    <div class="case-h"><h2>Xenosaurs</h2><p>UI &amp; Integration Programmer · Unity / C# · Digital Bros Game Academy, 2020 · Android</p></div>
+    <div class="study">
+    <div class="story">
+      <figure class="cover"><img src="Assets/Xenosaurs/xenosaurs-keyart.webp" alt="Xenosaurs title over an orange blocky canyon, with a yellow and blue alien dinosaur standing among the rocks" width="1920" height="1080"></figure>
+
+      <p class="lede">Somewhere there’s a desert full of alien dinosaurs, and you have one finger and a lasso. Draw a loop around the ones that match, before the hourglass runs out.</p>
+
+      <h4>The project</h4>
+      <p>Xenosaurs was an academy project with a client: the studio Bad Seed asked us for a hyper-casual mobile game. Sixteen of us made it in about seven weeks, from mid-December 2019 to early February 2020. I was one of four programmers. My main job was the interface: taking what the artists and the other programmers made and turning it into screens that worked on a phone.</p>
+
+      <h4>How it plays</h4>
+      <p>Circle xenosaurs of the same species to catch them. Bigger groups are worth more, and every catch buys you some time. Mix two species in one loop and you get nothing. Touch one with the rope and it bites straight through it. The lasso itself is the work of Davide Guglielmino.</p>
+      <div class="pair">
+        <figure class="shot"><video src="Assets/Xenosaurs/xenosaurs-play-web.mp4" data-autoplay muted loop playsinline controls preload="none" aria-label="From the main menu into a match: the menu slides away, then the player lassoes groups of xenosaurs"></video><figcaption>From the menu straight into a match, with no loading screen in between.</figcaption></figure>
+        <figure class="shot"><video src="Assets/Xenosaurs/xenosaurs-bestiary-web.mp4" data-autoplay muted loop playsinline controls preload="none" aria-label="Swiping through the bestiary, one xenosaur card after another"></video><figcaption>The bestiary, with a card for every xenosaur you catch.</figcaption></figure>
+      </div>
+
+      <h4>What I built</h4>
+      <p>The menu, the shop, the bestiary and the match all share one desert. I wrote the camera that slides between them and drops in when you press Play, along with the panels that rise and fall as it moves.</p>
+      <p>Most of my work was in the scenes and prefabs. I put together and reworked the UI screens as new art came in, set up most of the xenosaurs in the engine, and dressed the desert behind the menu. I also built the credits, where a small frog pays its respects to the Frogger we had at the academy.</p>
+
+      <h4>Every phone is different</h4>
+      <p>This was the hard part. A layout that looked right on one phone broke on the next, so I went through every screen and re-anchored it until it held up on short and tall displays alike. The bestiary was the most stubborn one.</p>
+      <figure class="shot wide"><img src="Assets/Xenosaurs/xenosaurs-screens.webp" alt="The same match screen on two phones, one shorter and wider, one taller and narrower, with score, pause button and time bar in the same place" loading="lazy"><figcaption>The same screen in 16:9, on an Honor 9, and on a taller display.</figcaption></figure>
+      <p>The other half was speed. I added a frame counter to the build and started removing what slowed it down. Some of it was my own: my menu scripts were searching the whole scene for their references on every frame, so I made them look once and keep the result. Shadows came off when the frame rate couldn’t take them, and went back in two days before the release, with the game running at 60 FPS.</p>
+
+      <div class="stats">
+        <div><b>60</b><span>FPS on mobile, shadows on</span></div>
+        <div><b>36</b><span>xenosaurs: 12 species, 3 rarities</span></div>
+        <div><b>~7</b><span>weeks, start to final build</span></div>
+      </div>
+
+      <h4>Trailer</h4>
+      <div class="trailer"><video src="Assets/Xenosaurs/xenosaurs-trailer-web.mp4" controls playsinline preload="none" poster="Assets/Xenosaurs/xenosaurs-keyart.webp"></video></div>
+    </div>
+
+    <aside class="rail">
+      <dl>
+        <dt>Role</dt><dd>UI &amp; Integration Programmer</dd>
+        <dt>Made at</dt><dd>Digital Bros Game Academy</dd>
+        <dt>Client</dt><dd>Bad Seed</dd>
+        <dt>Completed</dt><dd>February 2020, Android (not released)</dd>
+        <dt>Engine</dt><dd>Unity 2019.2, C#</dd>
+        <dt>Team</dt><dd>16 people, 4 programmers</dd>
+      </dl>
     </aside>
     </div>
     <div class="case-end"><button type="button" data-close>← Back to projects</button></div>
