@@ -124,7 +124,10 @@ a.card:hover{border-color:var(--red);transform:translateY(-3px)}
       <img src="Assets/BackOnTrack/back-on-track-keyart.webp" alt="" loading="lazy">
       <div class="body"><span class="meta">Global Game Jam 2021 · PC (itch.io) · Unity</span><h3>Back On Track</h3><span class="role">Game Programmer · cutscenes, room goals, enemies</span><span class="go">View case study →</span></div>
     </a>
-    <div class="card soon"><div class="ph">Coming soon</div><div class="body"><h3>Racoomba</h3><span class="go">Case study coming soon</span></div></div>
+    <a class="card" href="#racoomba">
+      <img src="Assets/Racoomba/racoomba-keyart.webp" alt="" loading="lazy">
+      <div class="body"><span class="meta">Global Game Jam 2024 · PC · Unity</span><h3>Racoomba!</h3><span class="role">Level Design &amp; Programming · breakable house, audio</span><span class="go">View case study →</span></div>
+    </a>
   </div>
 
   <div class="sec-h" id="tools"><h2>Tools &amp; Experiments</h2><p>Things I build to understand how things work.</p></div>
@@ -497,6 +500,54 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
         <dt>Team</dt><dd>10 people, 3 programmers</dd>
       </dl>
       <a href="https://nekrofelia.itch.io/back-on-track">Play on itch.io →</a>
+    </aside>
+    </div>
+    <div class="case-end"><button type="button" data-close>← Back to projects</button></div>
+  </article>
+
+  <article data-case="racoomba" data-title="Racoomba!" hidden>
+    <div class="case-h"><h2>Racoomba!</h2><p>Level Design &amp; Programming · Unity / C# · Global Game Jam 2024 · PC</p></div>
+    <div class="study">
+    <div class="story">
+      <figure class="cover"><img src="Assets/Racoomba/racoomba-keyart.webp" alt="Racoomba! key art: a raccoon in a red hat runs off with a doughnut in its mouth, holding up an angry robot vacuum with its tail, surrounded by flying snacks" width="1920" height="1080"><figcaption>Made for Global Game Jam 2024, theme “Make Me Laugh”. Illustration by Lexida.</figcaption></figure>
+
+      <p class="lede">Three chubby raccoons, stacked one on top of the other, are robbing a house. The owners are away. The robot vacuums are not, and one of them has a chainsaw.</p>
+
+      <h4>The jam</h4>
+      <p>Nine of us made Racoomba! on site at Event Horizon School in Milan. With a theme like “Make Me Laugh”, we went looking for something that was funny before you even touched the controls, and landed on a pile of thieving raccoons. I pitched in on the design, though most of it came from my teammates.</p>
+
+      <h4>How it plays</h4>
+      <p>Grab snacks and valuables, carry them out of the house, go back for more. The pile is also your health: every hit knocks a raccoon off, and you have to reach it and mash a button to get it back on the stack. The vacuums come in waves, some plain, some carrying a saw, dynamite or a taser. Last long enough and you can go for the big prize: the fridge.</p>
+      <div class="pair">
+        <figure class="shot"><img src="Assets/Racoomba/racoomba-steal.webp" alt="The raccoon pile running down a corridor with a red object, while a robot vacuum waits in the next room" loading="lazy"><figcaption>Grab what you can and get it out of the house.</figcaption></figure>
+        <figure class="shot"><img src="Assets/Racoomba/racoomba-save.webp" alt="Two stacked raccoons next to a fallen one, with a button prompt and a yellow progress ring" loading="lazy"><figcaption>Man down: mash the button to get him back on the pile.</figcaption></figure>
+      </div>
+
+      <h4>What I built</h4>
+      <p>I write code for a living, so for one weekend I wanted to do something else. I took on the level, working on the house together with Simone Fabbri.</p>
+      <p>A chase through a tidy house isn’t funny, so I made the house breakable. When a raccoon or a vacuum bumps into a piece of furniture, there’s a chance it falls to pieces. I wrote that script and set up most of the furniture that uses it: beds, bookshelves, desks, lamps, paintings.</p>
+      <div class="pair">
+        <figure class="shot"><img src="Assets/Racoomba/racoomba-living-room.webp" alt="The living room seen from above: sofa, armchairs, a dining table with chairs, plants, paintings and bookshelves" loading="lazy"><figcaption>The living room, still in one piece.</figcaption></figure>
+        <figure class="shot"><img src="Assets/Racoomba/racoomba-destroy.webp" alt="The kitchen with its table knocked apart, legs in the air, and the raccoons standing behind it" loading="lazy"><figcaption>The kitchen, after the raccoons came through.</figcaption></figure>
+      </div>
+      <p>I also hooked up the sound, from the hum of the vacuums to the hits and the loot being delivered, and wrote the first versions of the health system and of the vacuums’ line of sight, which a teammate then took further. The movement is Luca Garbelli’s work, built on a controller I had written for another project.</p>
+
+      <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))">
+        <div><b>91</b><span>breakable objects in the house</span></div>
+        <div><b>77</b><span>of them from prefabs I set up</span></div>
+      </div>
+    </div>
+
+    <aside class="rail">
+      <dl>
+        <dt>Role</dt><dd>Level Design &amp; Programming</dd>
+        <dt>Event</dt><dd>Global Game Jam 2024, Event Horizon School, Milan</dd>
+        <dt>Theme</dt><dd>Make Me Laugh</dd>
+        <dt>Released</dt><dd>January 2024, PC</dd>
+        <dt>Engine</dt><dd>Unity 2022.3 (URP), C#</dd>
+        <dt>Team</dt><dd>9 people</dd>
+      </dl>
+      <a href="https://globalgamejam.org/games/2024/raccoon-project-3">View on Global Game Jam →</a>
     </aside>
     </div>
     <div class="case-end"><button type="button" data-close>← Back to projects</button></div>
