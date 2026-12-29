@@ -107,7 +107,7 @@ a.card:hover{border-color:var(--red);transform:translateY(-3px)}
   <div class="grid">
     <a class="card" href="#txt">
       <img src="Assets/TXT/txt-cover.webp" alt="" loading="lazy">
-      <div class="body"><span class="meta">Since 2022 · Meta Quest 3 · Unity</span><h3>TXT Group</h3><span class="role">XR Developer · multi-user mixed reality, aircraft cabins</span><span class="go">View case study →</span></div>
+      <div class="body"><span class="meta">Since 2022 · Meta Quest 3, Android, WebGL · Unity</span><h3>TXT Group</h3><span class="role">XR Developer · mixed reality, touch installations</span><span class="go">View case study →</span></div>
     </a>
   </div>
 
@@ -179,6 +179,7 @@ footer small{display:block;color:var(--mute);margin-top:24px}
 .cover img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#0d0e10}
 .cover figcaption{font-size:14px;margin-top:10px;padding-left:12px;border-left:2px solid var(--red)}
 figure{margin:0}
+.story h3{font-size:clamp(26px,3.4vw,34px);font-weight:700;margin:56px 0 12px;padding-top:28px;border-top:1px solid var(--line)}
 .story h4{font-size:22px;font-weight:600;margin:36px 0 8px}
 .story p{max-width:68ch;margin:0 0 12px}
 .lede{font-size:19px}
@@ -208,6 +209,7 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
 .story pre code{background:none;padding:0;font:inherit}
 .graph .cab{fill:var(--panel);stroke:var(--mute);stroke-width:1.5}
 .graph .me{fill:var(--red)}
+.graph .back{stroke-dasharray:5 5}
 .graph .seat{fill:var(--mute)}
 .graph .hull{fill:none;stroke:var(--line);stroke-width:2}
 .graph .veil{fill:var(--panel);opacity:.8}
@@ -401,13 +403,16 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
   </article>
 
   <article data-case="txt" data-title="TXT Group" hidden>
-    <div class="case-h"><h2>TXT Group</h2><p>XR Developer · Unity / C# · Mixed reality on Meta Quest 3 · Enterprise, under NDA</p></div>
+    <div class="case-h"><h2>TXT Group</h2><p>XR Developer · Unity / C# · Mixed reality and touch installations · Enterprise, under NDA</p></div>
     <div class="study">
     <div class="story">
     <figure class="cover"><img src="Assets/TXT/txt-cover.webp" alt="TXT logo with the tagline Essential Innovation" width="1920" height="1080"></figure>
 
-    <p class="lede">Someone configures an aircraft cabin on a computer. You put on a headset and walk into it, at full size, with colleagues who may be in another city.</p>
-    <p class="cap">This work is under NDA: no product name, client names or screenshots. The diagrams and the code on this page were made for the portfolio.</p>
+    <p class="lede">Two projects from my work at TXT: a mixed reality app for walking through aircraft cabins, and the touchscreen totems the company brings to its events.</p>
+    <p class="cap">This work is under NDA: no product names, client names or screenshots. The diagrams and the code on this page were made for the portfolio.</p>
+
+    <h3>Aircraft cabins in mixed reality</h3>
+    <p>Someone configures an aircraft cabin on a computer. You put on a headset and walk into it, at full size, with colleagues who may be in another city.</p>
 
     <h4>The project</h4>
     <p>It’s a multi-user app for reviewing aircraft cabins in mixed reality. The cabin appears around you at 1:1 scale, and you go through it with the rest of the team: walk down the aisle, open things, take measurements, talk it over.</p>
@@ -483,11 +488,48 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
     <p>I also work on the automated Android builds. During a company hackathon I worked on a small viewer for checking 3D content and its animations without putting on a headset.</p>
 
     <div class="stats"><div><b>1:1</b><span>scale, walkable</span></div><div><b>4</b><span>physical spaces in one session</span></div><div><b>0</b><span>controllers needed</span></div></div>
+
+    <h3>Touchscreen totems for events</h3>
+    <p>Tall 4K touchscreens for the company’s stands. People walk past, get curious, tap, and find out what TXT does.</p>
+
+    <h4>The project</h4>
+    <p>The app is the company’s offer made browsable: products, services and technologies, grouped by area. It started with one trade show and was then used at other events, with different content each time. You pick an area, choose a topic, flick through its cards and open the full brochure without leaving the screen.</p>
+    <p>The codebase is entirely mine, built in Unity: the navigation, the touch input, and the versions for the different screens it supports.</p>
+
+    <h4>It runs the stand by itself</h4>
+    <p>When nobody is using it, the screen plays a video to catch people’s eye. The first tap opens the menu. When a visitor walks away, the app notices that nobody has touched it for a while, closes whatever was open and goes back to the video, ready for the next person.</p>
+    <div class="graph" style="aspect-ratio:500/215" role="img" aria-label="Diagram: from the video, a tap opens the areas, then the cards, then the brochure. After a while without touches, the app goes back to the video from any screen.">
+    <svg viewBox="0 0 500 215" preserveAspectRatio="xMidYMid meet">
+    <path class="w" d="M105 75 H145"/><path class="w" d="M230 75 H270"/><path class="w" d="M355 75 H395"/>
+    <path class="w back" d="M437 130 V170 H63 V130"/><path class="w back" d="M187 130 V170"/><path class="w back" d="M312 130 V170"/>
+    <path class="pulse" d="M105 75 H395"/><path class="pulse" style="animation-delay:-2s" d="M437 130 V170 H63 V130"/>
+    <rect class="n root" x="20" y="20" width="85" height="110" rx="6"/><rect class="n" x="145" y="20" width="85" height="110" rx="6"/><rect class="n" x="270" y="20" width="85" height="110" rx="6"/><rect class="n" x="395" y="20" width="85" height="110" rx="6"/>
+    <path class="me" d="M54 44 L76 57 L54 70 Z"/>
+    <rect class="seat" x="163" y="40" width="49" height="8" rx="2"/><rect class="seat" x="163" y="53" width="49" height="8" rx="2"/><rect class="seat" x="163" y="66" width="49" height="8" rx="2"/>
+    <rect class="cab" x="294" y="38" width="37" height="38" rx="3"/><path class="cab" d="M285 51 L279 57 L285 63"/><path class="cab" d="M340 51 L346 57 L340 63"/>
+    <rect class="cab" x="423" y="36" width="29" height="42" rx="2"/><path class="cab" d="M429 47 H446 M429 55 H446 M429 63 H440"/>
+    <text x="62" y="104" text-anchor="middle">Video</text><text class="sub" x="62" y="120" text-anchor="middle">waiting</text>
+    <text x="187" y="104" text-anchor="middle">Areas</text><text class="sub" x="187" y="120" text-anchor="middle">tap</text>
+    <text x="312" y="104" text-anchor="middle">Cards</text><text class="sub" x="312" y="120" text-anchor="middle">swipe</text>
+    <text x="437" y="104" text-anchor="middle">Brochure</text><text class="sub" x="437" y="120" text-anchor="middle">swipe</text>
+    <text class="sub" x="250" y="192" text-anchor="middle">no touch for a while: back to the video, from anywhere</text>
+    </svg></div>
+    <p class="cap">Tap to go deeper, swipe to look around. The way back to the video is automatic.</p>
+
+    <h4>Two gestures</h4>
+    <p>You swipe sideways between cards and vertically through the pages of a brochure. Everything else is a tap, and the arrows do the same job for people who don’t think of swiping. A visitor gives a screen like this a few seconds, so there’s nothing to learn first.</p>
+
+    <h4>Same app, next event</h4>
+    <p>What the totem shows is kept apart from how it works. Each card is a small set of data: a title, a logo, a text and a brochure. One controller fills the same layout with whichever card you’re on and handles the way in, the way back and the transitions between levels.</p>
+    <p>So getting ready for another event means changing the information on display. The navigation, the gestures and the return to the video stay as they are.</p>
+    <p>The same base also has a version that opens with a choice between two business areas. It’s compatible with the web too: in a browser, it picks its layout depending on whether you’re on a phone or a computer.</p>
+
+    <div class="stats"><div><b>1</b><span>app, reused from event to event</span></div><div><b>2</b><span>gestures: tap and swipe</span></div><div><b>4K</b><span>portrait touchscreen</span></div></div>
     </div>
     <aside class="rail"><dl>
-    <dt>Role</dt><dd>XR Developer, main developer on the app</dd>
+    <dt>Role</dt><dd>XR Developer. Main developer on the mixed reality app, sole author of the totem codebase</dd>
     <dt>Company</dt><dd>TXT Group, since 2022</dd>
-    <dt>Platform</dt><dd>Meta Quest 3</dd>
+    <dt>Platforms</dt><dd>Meta Quest 3, Android touch totems, WebGL</dd>
     <dt>Tech</dt><dd>Unity 6 (URP), C#, Meta XR SDK, Photon Fusion</dd>
     </dl></aside>
     </div>
