@@ -107,7 +107,7 @@ a.card:hover{border-color:var(--red);transform:translateY(-3px)}
   <div class="grid">
     <a class="card" href="#txt">
       <img src="Assets/TXT/txt-cover.webp" alt="" loading="lazy">
-      <div class="body"><span class="meta">Since 2022 · Meta Quest 3, Android, WebGL · Unity</span><h3>TXT Group</h3><span class="role">XR Developer · mixed reality, touch installations</span><span class="go">View case study →</span></div>
+      <div class="body"><span class="meta">Since 2022 · Meta Quest, Android, WebGL · Unity</span><h3>TXT Group</h3><span class="role">XR Developer · mixed reality, virtual spaces, touch installations</span><span class="go">View case study →</span></div>
     </a>
   </div>
 
@@ -210,6 +210,18 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
 .graph .cab{fill:var(--panel);stroke:var(--mute);stroke-width:1.5}
 .graph .me{fill:var(--red)}
 .graph .back{stroke-dasharray:5 5}
+.graph .area{fill:var(--bg);stroke:var(--line);stroke-width:2;stroke-dasharray:5 5}
+.graph .spot{fill:none;stroke:var(--red);stroke-width:1.5}
+.graph .fly{offset-path:path("M60 120 C60 30,190 30,250 100 S440 170,440 90 S330 20,250 100 S60 200,60 120 Z");animation:fly 12s linear infinite}
+.graph .drift{animation:drift 5s ease-in-out infinite}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes drift{0%,100%{transform:none}25%{transform:translateY(9px)}50%{transform:translateY(-4px)}75%{transform:translateY(-10px)}}
+.graph .visitor{animation:visitor 14s ease-in-out infinite}
+.graph .guide{animation:guide 14s ease-in-out infinite}
+.graph .bubble{animation:bubble 14s linear infinite}
+@keyframes visitor{0%,20%{transform:none}30%,52%{transform:translateX(155px)}62%,88%{transform:translateX(310px)}98%,100%{transform:none}}
+@keyframes guide{0%,25%{transform:none}35%,57%{transform:translateX(155px)}67%,91%{transform:translateX(310px)}100%{transform:none}}
+@keyframes bubble{0%,3%{opacity:0}5%,21%{opacity:1}23%,36%{opacity:0}38%,53%{opacity:1}55%,68%{opacity:0}70%,88%{opacity:1}90%,100%{opacity:0}}
 .graph .seat{fill:var(--mute)}
 .graph .hull{fill:none;stroke:var(--line);stroke-width:2}
 .graph .veil{fill:var(--panel);opacity:.8}
@@ -403,12 +415,12 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
   </article>
 
   <article data-case="txt" data-title="TXT Group" hidden>
-    <div class="case-h"><h2>TXT Group</h2><p>XR Developer · Unity / C# · Mixed reality and touch installations · Enterprise, under NDA</p></div>
+    <div class="case-h"><h2>TXT Group</h2><p>XR Developer · Unity / C# · Mixed reality, virtual spaces and touch installations · Enterprise, under NDA</p></div>
     <div class="study">
     <div class="story">
     <figure class="cover"><img src="Assets/TXT/txt-cover.webp" alt="TXT logo with the tagline Essential Innovation" width="1920" height="1080"></figure>
 
-    <p class="lede">Two projects from my work at TXT: a mixed reality app for walking through aircraft cabins, and the touchscreen totems the company brings to its events.</p>
+    <p class="lede">Three projects from my work at TXT: a mixed reality app for walking through aircraft cabins, a virtual space you can visit from a browser or a headset, and the touchscreen totems the company brings to its events.</p>
     <p class="cap">This work is under NDA: no product names, client names or screenshots. The diagrams and the code on this page were made for the portfolio.</p>
 
     <h3>Aircraft cabins in mixed reality</h3>
@@ -489,6 +501,60 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
 
     <div class="stats"><div><b>1:1</b><span>scale, walkable</span></div><div><b>4</b><span>physical spaces in one session</span></div><div><b>0</b><span>controllers needed</span></div></div>
 
+    <h3>A virtual space with a guide</h3>
+    <p>A company’s services, turned into a place you can walk around: halls, a garden with water and animals, holograms to stop at, and a small character who shows you the way.</p>
+
+    <h4>The project</h4>
+    <p>It was made for a client in the financial sector. Each area of the space is about one of their services. You explore at your own pace, and when a hologram interests you, you interact with it and the matching page opens on the client’s website.</p>
+    <p>I worked on it as a Unity developer, mostly on two things: how the player moves, and the system that sends things along splines.</p>
+
+    <h4>One world, three ways in</h4>
+    <p>The same space can be visited from a computer, a phone or a VR headset. The environment is a single scene that knows nothing about the device. Each way in has its own small scene, with only the player and the controls: keyboard and mouse, two touch sticks, or VR controllers. It loads first, then the world is added around it.</p>
+    <div class="graph" style="aspect-ratio:500/235" role="img" aria-label="Diagram: from the browser the app checks the device and loads the computer or phone controls. The headset has its own controls. All three share the same environment.">
+    <svg viewBox="0 0 500 235" preserveAspectRatio="xMidYMid meet">
+    <path class="w" d="M135 47 H190"/><path class="w" d="M75 70 V117 H190"/><path class="w" d="M135 187 H190"/>
+    <path class="w" d="M310 47 C345 47,340 117,370 117"/><path class="w" d="M310 117 H370"/><path class="w" d="M310 187 C345 187,340 117,370 117"/>
+    <path class="pulse" d="M135 47 H310 C345 47,340 117,370 117"/><path class="pulse" style="animation-delay:-1.3s" d="M75 70 V117 H370"/><path class="pulse" style="animation-delay:-2.6s" d="M135 187 H310 C345 187,340 117,370 117"/>
+    <rect class="n" x="15" y="22" width="120" height="50" rx="6"/><text x="75" y="44" text-anchor="middle">Browser</text><text class="sub" x="75" y="60" text-anchor="middle">checks the device</text>
+    <rect class="n" x="15" y="162" width="120" height="50" rx="6"/><text x="75" y="184" text-anchor="middle">Headset</text><text class="sub" x="75" y="200" text-anchor="middle">VR build</text>
+    <rect class="n" x="190" y="22" width="120" height="50" rx="6"/><text x="250" y="44" text-anchor="middle">Computer</text><text class="sub" x="250" y="60" text-anchor="middle">keyboard, mouse</text>
+    <rect class="n" x="190" y="92" width="120" height="50" rx="6"/><text x="250" y="114" text-anchor="middle">Phone</text><text class="sub" x="250" y="130" text-anchor="middle">two touch sticks</text>
+    <rect class="n" x="190" y="162" width="120" height="50" rx="6"/><text x="250" y="184" text-anchor="middle">VR</text><text class="sub" x="250" y="200" text-anchor="middle">controllers</text>
+    <rect class="n root" x="370" y="82" width="115" height="70" rx="6"/><text x="427" y="113" text-anchor="middle">The space</text><text class="sub" x="427" y="130" text-anchor="middle">shared by all</text>
+    </svg></div>
+    <p class="cap">Only the controls change. The place is the same for everyone.</p>
+
+    <h4>Moving around</h4>
+    <p>On a computer and on a phone you walk in first person, and it’s the same player underneath. Only the input changes: keys and mouse on one side, two sticks that appear wherever your thumbs land on the other, left to walk and right to look. In VR you point and teleport, which is easier on the stomach.</p>
+
+    <h4>Birds on a spline</h4>
+    <p>The birds that cross the space follow splines drawn in the editor. A path plugin provides the curve, and the system on top of it handles the flight. Something that sits exactly on its line looks like a toy train, so every few seconds each follower drifts a little off the path and eases into its new position. How far it can drift, and in which directions, is set bird by bird.</p>
+    <div class="graph" style="aspect-ratio:500/200" role="img" aria-label="Animated diagram: a follower moves along a closed curve, drifting slightly to either side of the line.">
+    <svg viewBox="0 0 500 200" preserveAspectRatio="xMidYMid meet">
+    <path class="w back" d="M60 120 C60 30,190 30,250 100 S440 170,440 90 S330 20,250 100 S60 200,60 120 Z"/>
+    <circle class="spot" cx="60" cy="120" r="4"/><circle class="spot" cx="250" cy="100" r="4"/><circle class="spot" cx="440" cy="90" r="4"/>
+    <g class="fly"><g class="drift"><path class="me" d="M12 0 L-9 -8 L-4 0 L-9 8 Z"/></g></g>
+    <text class="sub" x="20" y="186">Dashed: the spline. Red: the bird, never quite on the line.</text>
+    </svg></div>
+    <p class="cap">The curve sets the route. The drift makes it look alive.</p>
+    <p>A menu entry in the editor adds a path with its follower already connected, so setting up a new one is a matter of drawing the curve.</p>
+
+    <h4>The rest of the space</h4>
+    <p>The project also has a guide: a character that works out which area you’re in, finds its way there, speeds up if you’ve got far ahead, and opens a speech bubble when it arrives.</p>
+    <div class="graph" style="aspect-ratio:500/200" role="img" aria-label="Animated diagram: a visitor walks through three areas. In each one the guide moves to its spot and opens a speech bubble.">
+    <svg viewBox="0 0 500 200" preserveAspectRatio="xMidYMid meet">
+    <path class="w" d="M40 125 H460"/>
+    <circle class="area" cx="95" cy="125" r="56"/><circle class="area" cx="250" cy="125" r="56"/><circle class="area" cx="405" cy="125" r="56"/>
+    <circle class="spot" cx="115" cy="100" r="4"/><circle class="spot" cx="270" cy="100" r="4"/><circle class="spot" cx="425" cy="100" r="4"/>
+    <g class="visitor"><circle class="seat" cx="80" cy="140" r="8"/></g>
+    <g class="guide"><g class="bubble"><rect class="n root" x="93" y="38" width="44" height="28" rx="6"/><path class="w" d="M101 48 H129 M101 56 H121"/></g><circle class="me" cx="115" cy="100" r="8"/></g>
+    <circle class="seat" cx="30" cy="22" r="6"/><text class="sub" x="42" y="26">You</text><circle class="me" cx="85" cy="22" r="6"/><text class="sub" x="97" y="26">Guide</text>
+    </svg></div>
+    <p class="cap">You choose where to go. The guide catches up and tells you about it.</p>
+    <p>There’s an internal tool too: a window in the Unity editor that keeps the phone and headset setups side by side, makes the build and installs it on the device you’ve plugged in.</p>
+
+    <div class="stats"><div><b>3</b><span>ways in: computer, phone, headset</span></div><div><b>1</b><span>environment, shared by all of them</span></div><div><b>1</b><span>player for keyboard and touch</span></div></div>
+
     <h3>Touchscreen totems for events</h3>
     <p>Tall 4K touchscreens for the company’s stands. People walk past, get curious, tap, and find out what TXT does.</p>
 
@@ -529,8 +595,8 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
     <aside class="rail"><dl>
     <dt>Role</dt><dd>XR Developer. Main developer on the mixed reality app, sole author of the totem codebase</dd>
     <dt>Company</dt><dd>TXT Group, since 2022</dd>
-    <dt>Platforms</dt><dd>Meta Quest 3, Android touch totems, WebGL</dd>
-    <dt>Tech</dt><dd>Unity 6 (URP), C#, Meta XR SDK, Photon Fusion</dd>
+    <dt>Platforms</dt><dd>Meta Quest, PC, Android, WebGL, touch totems</dd>
+    <dt>Tech</dt><dd>Unity (URP), C#, Meta XR SDK, XR Interaction Toolkit, Photon Fusion</dd>
     </dl></aside>
     </div>
     <div class="case-end"><button type="button" data-close>← Back to projects</button></div>
