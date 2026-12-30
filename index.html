@@ -107,7 +107,7 @@ a.card:hover{border-color:var(--red);transform:translateY(-3px)}
   <div class="grid">
     <a class="card" href="#txt">
       <img src="Assets/TXT/txt-cover.webp" alt="" loading="lazy">
-      <div class="body"><span class="meta">Since 2022 · Meta Quest, Android, WebGL · Unity</span><h3>TXT Group</h3><span class="role">XR Developer · mixed reality, virtual spaces, touch installations</span><span class="go">View case study →</span></div>
+      <div class="body"><span class="meta">Since 2022 · Meta Quest, Android, WebGL · Unity</span><h3>TXT Group</h3><span class="role">XR Developer · mixed reality, virtual spaces, touch installations, training</span><span class="go">View case study →</span></div>
     </a>
   </div>
 
@@ -229,6 +229,9 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
 .graph .win{animation:slide 14s steps(7,end) infinite alternate}
 .graph .walk{animation:slide 14s linear infinite alternate}
 @keyframes slide{to{transform:translateX(266px)}}
+.graph .hop{animation:hop 12s ease-in-out infinite}
+@keyframes hop{0%,21%{transform:none}25%,46%{transform:translateY(46px)}50%,71%{transform:translateY(92px)}75%,96%{transform:translateY(138px)}100%{transform:none}}
+.graph .voice{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}
 .rail{align-self:start;position:sticky;top:76px;border-left:2px solid var(--red);padding-left:20px;font-size:15px}
 .rail dl{margin:0}
 .rail dt{color:var(--mute);font-size:13px;margin-top:14px}
@@ -415,12 +418,12 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
   </article>
 
   <article data-case="txt" data-title="TXT Group" hidden>
-    <div class="case-h"><h2>TXT Group</h2><p>XR Developer · Unity / C# · Mixed reality, virtual spaces and touch installations · Enterprise, under NDA</p></div>
+    <div class="case-h"><h2>TXT Group</h2><p>XR Developer · Unity / C# · Mixed reality, virtual spaces, touch installations and training · Enterprise, under NDA</p></div>
     <div class="study">
     <div class="story">
     <figure class="cover"><img src="Assets/TXT/txt-cover.webp" alt="TXT logo with the tagline Essential Innovation" width="1920" height="1080"></figure>
 
-    <p class="lede">Three projects from my work at TXT: a mixed reality app for walking through aircraft cabins, a virtual space you can visit from a browser or a headset, and the touchscreen totems the company brings to its events.</p>
+    <p class="lede">Four projects from my work at TXT: a mixed reality app for walking through aircraft cabins, a virtual space you can visit from a browser or a headset, the touchscreen totems the company brings to its events, and a security course that also works without looking at the screen.</p>
     <p class="cap">This work is under NDA: no product names, client names or screenshots. The diagrams and the code on this page were made for the portfolio.</p>
 
     <h3>Aircraft cabins in mixed reality</h3>
@@ -591,12 +594,57 @@ pre{background:#16181b;color:#ddd8cf;border-radius:6px;padding:16px;font:13px/1.
     <p>The same base also has a version that opens with a choice between two business areas. It’s compatible with the web too: in a browser, it picks its layout depending on whether you’re on a phone or a computer.</p>
 
     <div class="stats"><div><b>1</b><span>app, reused from event to event</span></div><div><b>2</b><span>gestures: tap and swipe</span></div><div><b>4K</b><span>portrait touchscreen</span></div></div>
+
+    <h3>Security training you can play by ear</h3>
+    <p>An online course about digital security: short videos, a quiz for each topic and a certificate at the end. You can go through all of it with your eyes on the screen, or with a keyboard and a voice.</p>
+
+    <h4>The project</h4>
+    <p>It was made for a client in the public sector and covers five topics: phishing, passwords, social networks, artificial intelligence, and the emotions an attacker plays on. It runs in the browser, inside the training platform people already use for their courses.</p>
+    <p>I built it with another programmer, then went back and reworked the parts I thought could be better. It’s one of three SCORM courses I’ve worked on at TXT.</p>
+
+    <h4>With the screen or without it</h4>
+    <p>The first thing the app asks is how you want to use it: with audio support or without. Audio support is there for blind and low-vision people, and it covers the whole course, from the menu to the final grade.</p>
+    <p>Each screen is divided into sections. The H key jumps from one to the next, as it does between headings in a screen reader, and the arrows move inside the one you’re in. Whatever you land on is read aloud, and when you pick an answer the voice confirms it. One key skips the voice, another repeats the instructions.</p>
+    <div class="graph" style="aspect-ratio:500/216" role="img" aria-label="Animated diagram: a quiz screen divided into four sections. The focus moves from the top bar to the question, the answers and the confirm button, and each one is read aloud.">
+    <svg viewBox="0 0 500 216" preserveAspectRatio="xMidYMid meet">
+    <rect class="n" x="20" y="20" width="220" height="38" rx="6"/><rect class="n" x="20" y="66" width="220" height="38" rx="6"/><rect class="n" x="20" y="112" width="220" height="38" rx="6"/><rect class="n" x="20" y="158" width="220" height="38" rx="6"/>
+    <text x="36" y="44">Top bar</text><text x="36" y="90">Question</text><text x="36" y="136">Answers</text><text x="36" y="182">Confirm</text>
+    <text class="sub" x="312" y="43">where you are</text><text class="sub" x="312" y="89">the question, read out</text><text class="sub" x="312" y="135">each answer, one by one</text><text class="sub" x="312" y="181">send it and move on</text>
+    <g class="hop"><rect class="frame" x="20" y="20" width="220" height="38" rx="6"/><path class="voice" d="M262 34V44 M270 29V49 M278 32V46 M286 26V52 M294 34V44"/></g>
+    </svg></div>
+    <p class="cap">H moves from section to section. The voice follows.</p>
+
+    <h4>Watch, answer, try again</h4>
+    <p>Every topic starts with a video, and the quiz opens once you’ve watched it to the end. Six questions later you get a grade from A to D. You can take a quiz again whenever you like, and only your best result counts.</p>
+    <div class="graph" style="aspect-ratio:500/190" role="img" aria-label="Diagram: for each topic, a video leads to a quiz and then to a grade. From the grade you can try the quiz again. When all the topics are done, the certificate is ready.">
+    <svg viewBox="0 0 500 190" preserveAspectRatio="xMidYMid meet">
+    <rect class="area" x="8" y="36" width="352" height="140" rx="8"/><text class="sub" x="8" y="24">For each of the five topics</text>
+    <path class="w" d="M118 86 H136"/><path class="w" d="M232 86 H250"/><path class="w" d="M346 86 H388"/>
+    <path class="w back" d="M298 116 V142 H184 V116"/>
+    <path class="pulse" d="M118 86 H388"/><path class="pulse" style="animation-delay:-2s" d="M298 116 V142 H184 V116"/>
+    <rect class="n" x="22" y="56" width="96" height="60" rx="6"/><text x="70" y="82" text-anchor="middle">Video</text><text class="sub" x="70" y="100" text-anchor="middle">to the end</text>
+    <rect class="n" x="136" y="56" width="96" height="60" rx="6"/><text x="184" y="82" text-anchor="middle">Quiz</text><text class="sub" x="184" y="100" text-anchor="middle">six questions</text>
+    <rect class="n" x="250" y="56" width="96" height="60" rx="6"/><text x="298" y="82" text-anchor="middle">Grade</text><text class="sub" x="298" y="100" text-anchor="middle">A to D</text>
+    <rect class="n root" x="388" y="56" width="100" height="60" rx="6"/><text x="438" y="82" text-anchor="middle">Certificate</text><text class="sub" x="438" y="100" text-anchor="middle">PDF</text>
+    <text class="sub" x="241" y="162" text-anchor="middle">try again, the best one counts</text>
+    </svg></div>
+    <p class="cap">Finish all five and the certificate is yours to download.</p>
+    <p>The certificate carries your name, the date and your overall grade. If you got something wrong, there’s a second PDF listing the questions to go back to.</p>
+
+    <h4>Part of the platform</h4>
+    <p>The app talks to the training platform through SCORM, the standard that online courses use to report results. It reads who you are and where you left off, then sends back answers, scores and progress. You can close the browser and pick the course up another day.</p>
+    <p>If the connection drops, the app pauses and tells you, and results wait to be saved until you’re back online.</p>
+
+    <h4>Same course, other audiences</h4>
+    <p>The questions live in spreadsheet files, one per topic, separate from the code. A configuration then decides which topics are in the course, what each grade takes and whether the video comes before the quiz. That way the same app can be set up for different groups of people.</p>
+
+    <div class="stats"><div><b>2</b><span>ways through it: by eye or by ear</span></div><div><b>5</b><span>topics, each with a video and a quiz</span></div><div><b>30</b><span>questions, all with a voice</span></div></div>
     </div>
     <aside class="rail"><dl>
-    <dt>Role</dt><dd>XR Developer. Main developer on the mixed reality app, sole author of the totem codebase</dd>
+    <dt>Role</dt><dd>XR Developer. Main developer on the mixed reality app, sole author of the totem codebase, one of two programmers on the security course</dd>
     <dt>Company</dt><dd>TXT Group, since 2022</dd>
     <dt>Platforms</dt><dd>Meta Quest, PC, Android, WebGL, touch totems</dd>
-    <dt>Tech</dt><dd>Unity (URP), C#, Meta XR SDK, XR Interaction Toolkit, Photon Fusion</dd>
+    <dt>Tech</dt><dd>Unity (URP), C#, Meta XR SDK, XR Interaction Toolkit, Photon Fusion, SCORM</dd>
     </dl></aside>
     </div>
     <div class="case-end"><button type="button" data-close>← Back to projects</button></div>
